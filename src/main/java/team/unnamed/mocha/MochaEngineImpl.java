@@ -35,7 +35,6 @@ import team.unnamed.mocha.runtime.MolangCompiler;
 import team.unnamed.mocha.runtime.Scope;
 import team.unnamed.mocha.runtime.binding.JavaObjectBinding;
 import team.unnamed.mocha.runtime.compiled.MochaCompiledFunction;
-import team.unnamed.mocha.runtime.value.MutableObjectBinding;
 import team.unnamed.mocha.runtime.value.NumberValue;
 import team.unnamed.mocha.runtime.value.Value;
 
@@ -64,16 +63,7 @@ final class MochaEngineImpl<T> implements MochaEngine<T> {
 
     @Override
     public double eval(final @NotNull List<Expression> expressions) {
-        // create bindings that just apply for this evaluation
-        final Scope local = scope.copy();
-        {
-            // create temp bindings
-            MutableObjectBinding temp = new MutableObjectBinding();
-            local.set("temp", temp);
-            local.set("t", temp);
-        }
-        local.readOnly(true);
-        ExpressionInterpreter<T> evaluator = new ExpressionInterpreter<>(entity, local);
+        ExpressionInterpreter<T> evaluator = new ExpressionInterpreter<>(entity, new EvaluationScope(scope));
         evaluator.warnOnReflectiveFunctionUsage(warnOnReflectiveFunctionUsage);
         Value lastResult = NumberValue.zero();
         boolean returned = false;

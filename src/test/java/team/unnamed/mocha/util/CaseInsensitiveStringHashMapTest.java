@@ -78,4 +78,18 @@ class CaseInsensitiveStringHashMapTest {
         assertTrue(map.containsKey("hello2"));
         assertEquals("World2", map.get("hello2"));
     }
+
+    @Test
+    void copiesFromAnyMap() {
+        final Map<String, String> source = new CaseInsensitiveStringHashMap<>();
+        source.put("Hello", "World");
+        final Map<String, String> map = new CaseInsensitiveStringHashMap<>();
+        map.putAll(source);
+        map.putAll(java.util.Collections.singletonMap("OTHER", "Value"));
+
+        assertEquals(new HashSet<>(Arrays.asList("hello", "other")), map.keySet());
+        assertEquals("World", map.get("HELLO"));
+        map.remove("hello");
+        assertEquals("World", source.get("hello"));
+    }
 }

@@ -104,7 +104,8 @@ public class CaseInsensitiveStringHashMap<V> extends HashMap<String, V> {
 
     @Override
     public void putAll(Map<? extends String, ? extends V> m) {
-        super.putAll(lowercaseMap(m));
+        // Keys of another instance are already lower-case. Every evaluation copies its scope through here.
+        super.putAll(m instanceof CaseInsensitiveStringHashMap ? m : lowercaseMap(m));
     }
 
     @Override
